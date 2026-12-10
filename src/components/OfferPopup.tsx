@@ -29,13 +29,13 @@ const OFFER = {
   leadTag: "25% Offer",
   /**
    * Real end date of the offer, e.g. "2026-12-31T23:59:59+05:30".
-   * When set, a live countdown is shown. Leave null to show "Limited-time offer" only.
+   * When set, a live countdown is shown. Leave null to show the "Year-end sale" badge only.
    */
   endsAt: null as string | null,
 };
 
-/** 1) The popup opens this long after the website loads — on every visit. */
-const FIRST_DELAY_MS = 5_000;
+/** 1) The popup opens this long after the website loads — on every visit (0 = immediately). */
+const FIRST_DELAY_MS = 0;
 /** 2) After it is closed, it opens again this long later — every time, scroll or no scroll. */
 const REPEAT_AFTER_MS = 30_000;
 /** 3) "Leaving" triggers (mouse to the tabs/back/close button, phone flick-up, switching app or tab)
@@ -432,7 +432,7 @@ function OfferForm({ onSubmitted, onClose }: { onSubmitted: () => void; onClose:
                 <span className="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-accent-cyan" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-cyan" />
               </span>
-              Limited-time offer
+              Year-end sale
             </div>
 
             <h3 id="offer-title" className="mt-3 pr-10 font-display text-2xl font-semibold text-white sm:text-[28px]">
