@@ -38,7 +38,7 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.05 }}
           className="font-display text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl md:text-7xl"
         >
-          Trusted Cloud Hosting Provider
+          Trusted Cloud Hosting Provider in Hyderabad
           <br />
           for{" "}
           <span className="text-gradient bg-[length:200%_auto] animate-gradient-x">
@@ -52,7 +52,7 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.15 }}
           className="mx-auto mt-6 max-w-2xl text-balance text-base text-muted sm:text-lg"
         >
-          Cloudbox99 is a trusted cloud hosting provider delivering secure, scalable enterprise cloud infrastructure, VPS hosting, dedicated servers, cloud storage, cyber security, and managed IT solutions for businesses worldwide.
+          Cloudbox99 is a trusted cloud hosting provider in Hyderabad delivering secure, scalable enterprise cloud infrastructure, VPS hosting, dedicated servers, cloud storage, cyber security, and managed IT solutions for businesses worldwide.
         </motion.p>
 
         <motion.div
