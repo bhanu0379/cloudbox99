@@ -161,8 +161,8 @@ body {
     from var(--offer-angle),
     rgba(255, 255, 255, 0.06) 0deg,
     var(--accent-cyan) 70deg,
-    var(--accent-violet) 150deg,
-    var(--accent-pink) 210deg,
+    #3b82f6 150deg,
+    var(--accent-cyan) 210deg,
     rgba(255, 255, 255, 0.06) 280deg,
     rgba(255, 255, 255, 0.06) 360deg
   );

@@ -18,7 +18,7 @@ import {
   useReducedMotion,
   useTransform,
 } from "framer-motion";
-import { AlertCircle, ArrowRight, Check, Cloud, Gift, ShieldCheck, X } from "lucide-react";
+import { AlertCircle, ArrowRight, Gift, X } from "lucide-react";
 import { Field, submitContactForm } from "./ContactModal";
 
 /* ───────────────────────── Offer configuration ───────────────────────── */
@@ -264,10 +264,16 @@ function OfferDialog({
               onDragEnd={(_, info) => {
                 if (info.offset.y > 120 || info.velocity.y > 600) onClose();
               }}
-              style={{ transformPerspective: 1200 }}
-              className="offer-border pointer-events-auto relative w-full rounded-t-3xl p-[1.5px] shadow-[0_0_120px_-30px_rgba(34,229,255,0.55)] outline-none sm:max-w-[760px] sm:rounded-3xl"
+              style={{ transformPerspective: 1200, borderColor: "rgba(34, 229, 255, 0.4)" }}
+              className="pointer-events-auto relative w-full overflow-hidden rounded-t-3xl border shadow-[0_0_60px_-12px_rgba(34,229,255,0.45)] outline-none sm:max-w-[540px] sm:rounded-3xl"
             >
-              <div className="relative flex max-h-[85dvh] flex-col overflow-y-auto rounded-t-[calc(1.5rem-1.5px)] bg-[#060912] sm:rounded-[calc(1.5rem-1.5px)] md:grid md:grid-cols-[0.85fr_1.15fr] md:overflow-hidden">
+              <div className="relative isolate max-h-[88dvh] overflow-y-auto overflow-x-hidden bg-[#060912]">
+                <OfferGlow />
+                {/* Soft highlight along the top edge */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-accent-cyan to-transparent"
+                />
                 {/* Mobile drag handle */}
                 <div
                   onPointerDown={(e) => dragControls.start(e)}
@@ -284,7 +290,6 @@ function OfferDialog({
                   <X className="h-4 w-4" />
                 </button>
 
-                <OfferVisual />
                 <OfferForm onSubmitted={onSubmitted} onClose={onClose} />
               </div>
             </motion.div>
@@ -295,190 +300,48 @@ function OfferDialog({
   );
 }
 
-/* ───────────────────────────── Left: visual ───────────────────────────── */
+/* ───────────────────────────── Visual bits ───────────────────────────── */
 
-const PARTICLES = Array.from({ length: 22 }, (_, i) => ({
-  left: rand(i, 1) * 100,
-  top: 40 + rand(i, 2) * 60,
-  size: 2 + rand(i, 3) * 3,
-  duration: 5 + rand(i, 4) * 6,
-  delay: rand(i, 5) * 6,
-  color: ["#22e5ff", "#8b5cf6", "#ff5fae", "#ffffff"][i % 4],
-}));
-
-function OfferVisual() {
+/** Soft animated colour glow behind the top of the card. */
+function OfferGlow() {
   const reduce = useReducedMotion();
-
   return (
-    <div className="relative isolate shrink-0 overflow-hidden px-5 pb-4 pt-7 sm:p-6 md:flex md:flex-col md:justify-center md:p-7">
-      {/* Aurora blobs */}
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-56 overflow-hidden">
       <motion.div
-        aria-hidden
-        className="absolute -left-20 -top-24 -z-10 h-72 w-72 rounded-full opacity-60 blur-[70px]"
+        className="absolute -left-16 -top-24 h-64 w-64 rounded-full opacity-50 blur-[70px]"
         style={{ background: "radial-gradient(circle, var(--accent-cyan), transparent 70%)" }}
-        animate={reduce ? undefined : { x: [0, 40, -10, 0], y: [0, 30, 60, 0], scale: [1, 1.15, 0.95, 1] }}
+        animate={reduce ? undefined : { x: [0, 50, 0], y: [0, 20, 0], scale: [1, 1.15, 1] }}
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        className="absolute -right-16 -top-28 h-64 w-64 rounded-full opacity-45 blur-[70px]"
+        style={{ background: "radial-gradient(circle, var(--accent-violet), transparent 70%)" }}
+        animate={reduce ? undefined : { x: [0, -40, 0], y: [0, 25, 0], scale: [1, 0.9, 1] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
-        aria-hidden
-        className="absolute -bottom-28 -right-16 -z-10 h-80 w-80 rounded-full opacity-60 blur-[80px]"
-        style={{ background: "radial-gradient(circle, var(--accent-violet), transparent 70%)" }}
-        animate={reduce ? undefined : { x: [0, -50, 10, 0], y: [0, -40, -10, 0], scale: [1, 0.9, 1.2, 1] }}
+        className="absolute left-1/3 -top-20 h-40 w-40 rounded-full opacity-30 blur-[60px]"
+        style={{ background: "radial-gradient(circle, var(--accent-pink), transparent 70%)" }}
+        animate={reduce ? undefined : { x: [0, 40, -30, 0] }}
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
       />
-      <motion.div
-        aria-hidden
-        className="absolute left-1/3 top-1/2 -z-10 h-48 w-48 rounded-full opacity-40 blur-[70px]"
-        style={{ background: "radial-gradient(circle, var(--accent-pink), transparent 70%)" }}
-        animate={reduce ? undefined : { x: [0, 60, -40, 0], y: [0, -30, 20, 0] }}
-        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <div aria-hidden className="bg-grid absolute inset-0 -z-10 opacity-60" />
-
-      {/* Drifting clouds */}
-      {!reduce && (
-        <>
-          <motion.div
-            aria-hidden
-            className="absolute right-8 top-16 -z-10 text-white/[0.07]"
-            animate={{ x: [0, -18, 0], y: [0, 6, 0] }}
-            transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <Cloud className="h-20 w-20" strokeWidth={1} />
-          </motion.div>
-          <motion.div
-            aria-hidden
-            className="absolute bottom-10 left-6 -z-10 text-white/[0.06]"
-            animate={{ x: [0, 22, 0], y: [0, -8, 0] }}
-            transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <Cloud className="h-14 w-14" strokeWidth={1} />
-          </motion.div>
-        </>
-      )}
-
-      {/* Rising data particles */}
-      {!reduce &&
-        PARTICLES.map((p, i) => (
-          <motion.span
-            key={i}
-            aria-hidden
-            className="absolute -z-10 rounded-full"
-            style={{
-              left: `${p.left}%`,
-              top: `${p.top}%`,
-              width: p.size,
-              height: p.size,
-              background: p.color,
-              boxShadow: `0 0 8px ${p.color}`,
-            }}
-            animate={{ y: [0, -140], opacity: [0, 1, 0] }}
-            transition={{ duration: p.duration, delay: p.delay, repeat: Infinity, ease: "easeOut" }}
-          />
-        ))}
-
-      {/* Content */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.15, duration: 0.5 }}
-        className="inline-flex w-fit items-center gap-2 rounded-full border border-accent-cyan/30 bg-accent-cyan/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-cyan"
-      >
-        <span className="relative flex h-2 w-2">
-          <span className="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-accent-cyan" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-cyan" />
-        </span>
-        Limited-time offer
-      </motion.div>
-
-      <div className="mt-3 flex items-end gap-2 md:mt-4">
-        <CountUpPercent to={OFFER.percent} />
-        <motion.div
-          initial={{ opacity: 0, x: -10 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 1.1, duration: 0.5 }}
-          className="mb-2 font-display text-xl font-bold leading-none tracking-tight text-white sm:mb-3 sm:text-2xl"
-        >
-          OFF
-        </motion.div>
-      </div>
-
-      <motion.p
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.5, duration: 0.5 }}
-        className="mt-2 max-w-sm font-display text-base font-semibold leading-snug text-white sm:text-lg"
-      >
-        Enterprise cloud hosting, for less.
-      </motion.p>
-      <motion.p
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.6, duration: 0.5 }}
-        className="mt-1.5 hidden max-w-sm text-[13px] text-muted/80 sm:block"
-      >
-        Claim {OFFER.percent}% off. Tell us what you need and our team will reply with a tailored plan.
-      </motion.p>
-
-      {OFFER.endsAt && <Countdown endsAt={OFFER.endsAt} />}
-
-      <motion.ul
-        initial="hidden"
-        animate="show"
-        variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.8 } } }}
-        className="mt-5 hidden space-y-2 md:block"
-      >
-        {[
-          { icon: Check, text: "99.9% uptime SLA" },
-          { icon: Check, text: "24/7 live support" },
-          { icon: ShieldCheck, text: "ISO 27001 certified" },
-        ].map(({ icon: Icon, text }) => (
-          <motion.li
-            key={text}
-            variants={{ hidden: { opacity: 0, x: -10 }, show: { opacity: 1, x: 0 } }}
-            className="flex items-center gap-2.5 text-[13px] text-white/90"
-          >
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-cyan/15 ring-1 ring-accent-cyan/30">
-              <Icon className="h-3 w-3 text-accent-cyan" />
-            </span>
-            {text}
-          </motion.li>
-        ))}
-      </motion.ul>
     </div>
   );
 }
 
-function CountUpPercent({ to }: { to: number }) {
+/** "25" that counts up from 0 when the popup opens. */
+function CountUp({ to }: { to: number }) {
   const reduce = useReducedMotion();
   const value = useMotionValue(reduce ? to : 0);
   const rounded = useTransform(value, (v) => Math.round(v));
 
   useEffect(() => {
     if (reduce) return;
-    const controls = animate(value, to, { duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.25 });
+    const controls = animate(value, to, { duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.3 });
     return () => controls.stop();
   }, [reduce, to, value]);
 
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.7, filter: "blur(12px)" }}
-      animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="relative font-display text-[64px] font-bold leading-[0.85] tracking-tighter sm:text-[84px]"
-    >
-      {/* Glow layer */}
-      <span
-        aria-hidden
-        className="absolute inset-0 select-none text-accent-cyan opacity-60 blur-2xl"
-      >
-        {to}%
-      </span>
-      <span className="relative bg-gradient-to-br from-white via-accent-cyan to-accent-violet bg-clip-text text-transparent">
-        <motion.span>{rounded}</motion.span>%
-      </span>
-    </motion.div>
-  );
+  return <motion.span>{rounded}</motion.span>;
 }
 
 function Countdown({ endsAt }: { endsAt: string }) {
@@ -501,7 +364,7 @@ function Countdown({ endsAt }: { endsAt: string }) {
   ];
 
   return (
-    <div className="mt-5">
+    <div className="mt-4">
       <div className="mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted/70">Offer ends in</div>
       <div className="flex gap-2">
         {parts.map((p) => (
@@ -531,7 +394,7 @@ function Countdown({ endsAt }: { endsAt: string }) {
   );
 }
 
-/* ───────────────────────────── Right: form ───────────────────────────── */
+/* ───────────────────────────── Form ───────────────────────────── */
 
 function OfferForm({ onSubmitted, onClose }: { onSubmitted: () => void; onClose: () => void }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -552,7 +415,7 @@ function OfferForm({ onSubmitted, onClose }: { onSubmitted: () => void; onClose:
   }
 
   return (
-    <div className="relative shrink-0 border-t border-white/[0.06] p-5 sm:p-6 md:max-h-[85dvh] md:overflow-y-auto md:border-l md:border-t-0">
+    <div className="relative px-5 pb-5 pt-7 sm:p-7">
       <AnimatePresence mode="wait">
         {status === "sent" ? (
           <SuccessState key="sent" onClose={onClose} />
@@ -564,14 +427,32 @@ function OfferForm({ onSubmitted, onClose }: { onSubmitted: () => void; onClose:
             exit={{ opacity: 0, scale: 0.96 }}
             transition={{ delay: 0.2, duration: 0.45 }}
           >
-            <h3 id="offer-title" className="pr-10 font-display text-lg font-semibold text-white">
-              Claim your {OFFER.percent}% off
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent-cyan/30 bg-accent-cyan/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-cyan">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-accent-cyan" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-cyan" />
+              </span>
+              Limited-time offer
+            </div>
+
+            <h3 id="offer-title" className="mt-3 pr-10 font-display text-2xl font-semibold text-white sm:text-[28px]">
+              Claim your{" "}
+              <span className="relative inline-block whitespace-nowrap">
+                <span aria-hidden className="absolute inset-0 select-none text-accent-cyan opacity-60 blur-xl">
+                  {OFFER.percent}% OFF
+                </span>
+                <span className="relative bg-gradient-to-r from-accent-cyan via-white to-accent-pink bg-clip-text font-bold text-transparent">
+                  <CountUp to={OFFER.percent} />% OFF
+                </span>
+              </span>
             </h3>
-            <p className="mt-1 text-[13px] text-muted/80">
+            <p className="mt-1.5 text-[13px] text-muted/80">
               Our team replies with a plan, not a sales pitch.
             </p>
 
-            <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3">
+            {OFFER.endsAt && <Countdown endsAt={OFFER.endsAt} />}
+
+            <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-3">
               <div className="grid grid-cols-2 gap-3">
                 <Field compact idPrefix="offer" label="First Name" name="first_name" placeholder="Jane" required />
                 <Field compact idPrefix="offer" label="Last Name" name="last_name" placeholder="Doe" />
