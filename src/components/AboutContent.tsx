@@ -78,7 +78,7 @@ export function AboutContent() {
               Cloud hosting with reliable infrastructure and responsive support.
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base text-muted sm:text-lg">
-              Cloudbox99 is a Hyderabad‑based cloud infrastructure provider offering infrastructure‑as‑a‑service (IaaS) through enterprise cloud hosting, VPS hosting, dedicated server hosting, cloud storage solutions, managed IT services, cyber security services and backup & disaster recovery within our enterprise cloud solutions.
+              Cloudbox99 is a Cloud Hosting Provider in Hyderabad offering infrastructure‑as‑a‑service (IaaS) through enterprise cloud hosting, VPS hosting, dedicated server hosting, cloud storage solutions, managed IT services, cybersecurity services, and backup & disaster recovery within our enterprise cloud solutions.
             </p>
           </motion.div>
 

@@ -6,7 +6,7 @@ import { AboutContent } from "@/components/AboutContent";
 export const metadata: Metadata = {
   title: "About Us — Cloudbox99",
   description:
-    "Cloudbox99 is a Hyderabad-based cloud infrastructure and cybersecurity company, founded in 2019, empowering startups, SMEs, and enterprises with VPS hosting, dedicated servers, managed IT, and 24/7 security operations.",
+    "Cloudbox99 is a Cloud Hosting Provider in Hyderabad and cybersecurity company, founded in 2019, empowering startups, SMEs, and enterprises with VPS hosting, dedicated servers, managed IT, and 24/7 security operations.",
 };
 
 export default function AboutPage() {

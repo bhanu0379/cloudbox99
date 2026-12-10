@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description:
     "Cloudbox99 provides secure cloud hosting, VPS, dedicated servers, cloud storage, managed hosting, backup solutions, and IT infrastructure services. Experience high performance, 24/7 support, and scalable cloud solutions for businesses.",
   keywords:
-    "Cloud Hosting,Cloud hosting provider,web hosting,cloud hosting in hyderabad,cloud hosting in india,  VPS Hosting, Dedicated Servers, Cloud Storage, Managed Hosting, Enterprise Cloud Solutions, Backup Solutions, Virtual Private Server, Data Storage, Secure Cloud, Business Hosting, IT Infrastructure, Cloudbox99",
+    "Cloud Hosting,Cloud hosting provider in Hyderabad,web hosting,cloud hosting in hyderabad,cloud hosting in india,  VPS Hosting, Dedicated Servers, Cloud Storage, Managed Hosting, Enterprise Cloud Solutions, Backup Solutions, Virtual Private Server, Data Storage, Secure Cloud, Business Hosting, IT Infrastructure, Cloudbox99",
   robots: "index, follow",
   authors: [{ name: "Cloudbox99" }],
   verification: {
