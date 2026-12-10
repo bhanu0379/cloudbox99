@@ -44,7 +44,7 @@ export function CookieConsent() {
   return (
     <>
       {/* Cookie Banner */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 p-4 sm:p-6 bg-background/95 backdrop-blur-md border-t border-white/[0.06] shadow-2xl">
+      <div data-cookie-banner className="fixed bottom-0 left-0 right-0 z-50 p-4 sm:p-6 bg-background/95 backdrop-blur-md border-t border-white/[0.06] shadow-2xl">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted max-w-3xl">
             We use cookies to enhance your experience, serve personalized ads, and analyze our traffic. By clicking &ldquo;Accept All,&rdquo; you consent to our use of cookies.{" "}

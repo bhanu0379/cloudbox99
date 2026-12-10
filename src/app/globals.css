@@ -146,3 +146,35 @@ body {
   background-size: 200% 200%;
   animation: gradient-x 8s ease infinite;
 }
+
+/* ── Offer popup: rotating gradient border ── */
+@property --offer-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes offer-spin {
+  to { --offer-angle: 360deg; }
+}
+.offer-border {
+  background: conic-gradient(
+    from var(--offer-angle),
+    rgba(255, 255, 255, 0.06) 0deg,
+    var(--accent-cyan) 70deg,
+    var(--accent-violet) 150deg,
+    var(--accent-pink) 210deg,
+    rgba(255, 255, 255, 0.06) 280deg,
+    rgba(255, 255, 255, 0.06) 360deg
+  );
+  animation: offer-spin 6s linear infinite;
+}
+@keyframes offer-shimmer {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  60%, 100% { transform: translateX(320%) skewX(-20deg); }
+}
+.animate-offer-shimmer {
+  animation: offer-shimmer 3.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .offer-border, .animate-offer-shimmer { animation: none; }
+}

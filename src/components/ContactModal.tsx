@@ -50,33 +50,12 @@ export function ContactModal({
     setStatus("sending");
     setErrorMsg("");
 
-    const form = e.currentTarget;
-    const data = {
-      first_name:   (form.elements.namedItem("first_name")   as HTMLInputElement).value,
-      last_name:    (form.elements.namedItem("last_name")     as HTMLInputElement).value,
-      email:        (form.elements.namedItem("email")         as HTMLInputElement).value,
-      phone:        (form.elements.namedItem("phone")         as HTMLInputElement).value,
-      select_price: (form.elements.namedItem("select_price")  as HTMLInputElement).value,
-      company:      (form.elements.namedItem("company")       as HTMLInputElement).value,
-      comments:     (form.elements.namedItem("comments")      as HTMLTextAreaElement).value,
-    };
-
-    try {
-      const res = await fetch("/contact.php", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      const json = await res.json();
-      if (json.success) {
-        setStatus("sent");
-      } else {
-        setStatus("error");
-        setErrorMsg(json.message || "Failed to send. Please try again.");
-      }
-    } catch {
+    const result = await submitContactForm(e.currentTarget);
+    if (result.ok) {
+      setStatus("sent");
+    } else {
       setStatus("error");
-      setErrorMsg("Network error. Please try again.");
+      setErrorMsg(result.message);
     }
   }
 
@@ -90,6 +69,7 @@ export function ContactModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
+            data-cb-modal
             className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm"
           />
 
@@ -201,13 +181,45 @@ export function ContactModal({
   );
 }
 
-function Field({
+/** Shared submit logic — posts the contact form fields to /contact.php. */
+export async function submitContactForm(
+  form: HTMLFormElement
+): Promise<{ ok: true } | { ok: false; message: string }> {
+  const value = (name: string) =>
+    (form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | null)?.value ?? "";
+  const data = {
+    first_name:   value("first_name"),
+    last_name:    value("last_name"),
+    email:        value("email"),
+    phone:        value("phone"),
+    select_price: value("select_price"),
+    company:      value("company"),
+    comments:     value("comments"),
+  };
+
+  try {
+    const res = await fetch("/contact.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    const json = await res.json();
+    if (json.success) return { ok: true };
+    return { ok: false, message: json.message || "Failed to send. Please try again." };
+  } catch {
+    return { ok: false, message: "Network error. Please try again." };
+  }
+}
+
+export function Field({
   label,
   name,
   type = "text",
   placeholder,
   required,
   defaultValue,
+  idPrefix = "modal",
+  compact = false,
 }: {
   label: string;
   name: string;
@@ -215,20 +227,26 @@ function Field({
   placeholder?: string;
   required?: boolean;
   defaultValue?: string;
+  idPrefix?: string;
+  /** Tighter spacing, used by the offer popup. */
+  compact?: boolean;
 }) {
   return (
     <div>
-      <label htmlFor={`modal-${name}`} className="mb-1.5 block text-xs font-medium text-muted">
+      <label
+        htmlFor={`${idPrefix}-${name}`}
+        className={`${compact ? "mb-1" : "mb-1.5"} block text-xs font-medium text-muted`}
+      >
         {label}
       </label>
       <input
-        id={`modal-${name}`}
+        id={`${idPrefix}-${name}`}
         name={name}
         type={type}
         required={required}
         placeholder={placeholder}
         defaultValue={defaultValue}
-        className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-muted/60 outline-none transition-colors focus:border-accent-cyan/50"
+        className={`w-full rounded-xl border border-white/10 bg-white/[0.03] ${compact ? "px-3.5 py-2.5" : "px-4 py-3"} text-sm text-white placeholder:text-muted/60 outline-none transition-colors focus:border-accent-cyan/50`}
       />
     </div>
   );

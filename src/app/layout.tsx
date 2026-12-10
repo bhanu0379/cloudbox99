@@ -22,6 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 import { CookieConsent } from "@/components/CookieConsent";
+import { OfferPopup } from "@/components/OfferPopup";
 
 export const metadata: Metadata = {
   title: "Cloudbox99 — Enterprise Cloud Infrastructure, Simplified",
@@ -63,6 +64,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-accent-violet">
         {children}
         <CookieConsent />
+        <OfferPopup />
         <Script
           id="linkedin-insight"
           strategy="afterInteractive"
