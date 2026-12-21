@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Unsubscribe — Cloudbox99</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 60px 16px;
+      background: #f5f6f8;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      color: #1a2340;
+    }
+
+    .card {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 32px;
+      background: #fff;
+      border: 1px solid #e3e6ec;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .logo {
+      display: block;
+      width: 72px;
+      margin: 0 auto 20px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0 0 20px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #5b6478;
+    }
+
+    input,
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 11px 12px;
+      font: inherit;
+      font-size: 15px;
+      color: #1a2340;
+      background: #fff;
+      border: 1px solid #cdd3df;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #1a2340;
+    }
+
+    select {
+      padding-right: 36px;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235b6478' stroke-width='1.6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 4px;
+      padding: 12px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      background: #1a2340;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover { background: #26315a; }
+    button:disabled { opacity: 0.6; cursor: default; }
+
+    .error {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: #c32729;
+      text-align: left;
+    }
+
+    .error:empty { display: none; }
+
+    .hidden { display: none !important; }
+
+    /* Spam trap: hidden from people, filled in by bots */
+    .trap {
+      position: absolute;
+      left: -9999px;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 24px 12px; }
+      .card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="logo.png" alt="Cloudbox99">
+
+    <div id="form-view">
+      <h1>Unsubscribe from our mailing list</h1>
+      <p>To help us improve our services, we would be grateful if you could tell us why you are unsubscribing.</p>
+
+      <form id="unsubscribe-form" novalidate>
+        <!-- Shown only when the link has no ?email= in it -->
+        <input class="hidden" type="email" id="email" name="email" placeholder="Your email address" autocomplete="email" aria-label="Email address">
+
+        <select id="reason" name="reason" aria-label="Reason for unsubscribing">
+          <option value="">Please select reason</option>
+          <option>Your emails are not relevant to me</option>
+          <option>Your emails are too frequent</option>
+          <option>I don't remember signing up for this</option>
+          <option>I no longer want to receive these emails</option>
+          <option>Others</option>
+        </select>
+
+        <textarea class="hidden" id="details" name="details" maxlength="1000" placeholder="Tell us more (optional)" aria-label="More details"></textarea>
+
+        <div class="trap" aria-hidden="true">
+          <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="error" id="error" role="alert"></p>
+
+        <button type="submit" id="submit">Unsubscribe</button>
+      </form>
+    </div>
+
+    <div id="done-view" class="hidden">
+      <h1>You have been unsubscribed</h1>
+      <p style="margin-bottom:0">You will no longer receive emails from our mailing list.</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      // Email addresses never contain spaces; a "+" in an unencoded link arrives as a space.
+      var emailFromLink = (params.get("email") || "").trim().replace(/ /g, "+");
+      // A broken or missing address (e.g. an unfilled placeholder) falls back to the email box.
+      if (!isEmail(emailFromLink)) emailFromLink = "";
+
+      var form = document.getElementById("unsubscribe-form");
+      var emailInput = document.getElementById("email");
+      var reason = document.getElementById("reason");
+      var details = document.getElementById("details");
+      var errorEl = document.getElementById("error");
+      var submit = document.getElementById("submit");
+
+      // The address from the link is sent with the form but never shown on the page.
+      if (!emailFromLink) {
+        emailInput.classList.remove("hidden");
+      }
+
+      reason.addEventListener("change", function () {
+        details.classList.toggle("hidden", reason.value !== "Others");
+        errorEl.textContent = "";
+      });
+
+      function isEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        errorEl.textContent = "";
+
+        var email = emailFromLink || emailInput.value.trim();
+        if (!isEmail(email)) {
+          errorEl.textContent = "Please enter a valid email address.";
+          return;
+        }
+        if (!reason.value) {
+          errorEl.textContent = "Please select a reason.";
+          return;
+        }
+
+        submit.disabled = true;
+        submit.textContent = "Please wait...";
+
+        fetch("unsubscribe.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: email,
+            reason: reason.value,
+            details: reason.value === "Others" ? details.value : "",
+            website: document.getElementById("website").value
+          })
+        })
+          .then(function (res) { return res.json(); })
+          .then(function (json) {
+            if (json.success) {
+              document.getElementById("form-view").classList.add("hidden");
+              document.getElementById("done-view").classList.remove("hidden");
+            } else {
+              errorEl.textContent = json.message || "Something went wrong. Please try again.";
+            }
+          })
+          .catch(function () {
+            errorEl.textContent = "Something went wrong. Please try again.";
+          })
+          .then(function () {
+            submit.disabled = false;
+            submit.textContent = "Unsubscribe";
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
