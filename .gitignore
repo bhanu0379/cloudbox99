@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# standalone unsubscribe page: real SMTP credentials live only on the server
+/unsubscribe-page/config.php
+/unsubscribe-data/
